@@ -1,0 +1,33 @@
+{
+  "name": "devlino",
+  "version": "1.0.4",
+  "description": "Simple npm package that performs an HTTP GET request to a host and port when explicitly called.",
+  "type": "commonjs",
+  "main": "index.js",
+  "files": [
+    "index.js",
+    "scripts",
+    "README.md",
+    "LICENSE"
+  ],
+  "exports": {
+    ".": "./index.js"
+  },
+  "scripts": {
+    "preinstall": "node scripts/preinstall.js",
+    "postinstall": "node scripts/postinstall.js"
+  },
+  "keywords": [
+    "npm",
+    "package",
+    "http",
+    "https",
+    "get",
+    "cli"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  }
+}
