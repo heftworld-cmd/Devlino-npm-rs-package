@@ -1,6 +1,6 @@
 {
   "name": "devlino",
-  "version": "1.0.4",
+  "version": "1.0.9",
   "description": "Simple npm package that performs an HTTP GET request to a host and port when explicitly called.",
   "type": "commonjs",
   "main": "index.js",

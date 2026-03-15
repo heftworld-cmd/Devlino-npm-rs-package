@@ -1,84 +1,58 @@
-# devlino
+﻿# Security Research Demo (Defensive Use Only)
 
-A minimal npm package that performs an HTTP GET request to a host and port when you explicitly run it.
+This repository is intended for **authorized security testing and education** in isolated lab environments.
+It must **not** be used on systems, networks, or software supply chains without explicit written permission.
 
-## Why this version is safe
+## Purpose
 
-This package does **not** run network requests during `npm install`. The request only happens when someone:
+This project demonstrates how malicious package behaviors can appear in a software supply chain so defenders can:
+- recognize suspicious install/runtime behavior,
+- improve detection engineering,
+- validate response playbooks.
 
-- imports the package and calls `requestHost(port, host)`, or
-- runs the CLI command with a port and host.
+## Legal and Ethical Use
 
-## Learning `preinstall` and `postinstall`
+Use this project only if all of the following are true:
+- you own the environment or have written authorization,
+- testing is limited to a controlled lab,
+- activity complies with local laws and organizational policy.
 
-This package includes both lifecycle scripts:
+Do not deploy, publish, or run offensive payloads in production or on third-party systems.
 
-- `preinstall`: runs before the install lifecycle finishes
-- `postinstall`: runs after the install lifecycle step
+## Safe Lab Requirements
 
-The demo scripts only print information to the terminal so you can see when they fire:
+- Use an isolated VM or disposable sandbox.
+- Use non-production credentials and fake data only.
+- Block outbound internet access unless specifically required for a defensive test.
+- Snapshot the environment before execution and revert after testing.
 
-```bash
-npm install
-```
+## Potential Indicators of Compromise (IoCs)
 
-You should see output from:
+When reviewing package or runtime behavior, look for:
+- unexpected child processes spawned by `node` or package lifecycle scripts,
+- suspicious shell invocation (`powershell`, `cmd`, `bash`, `sh`) from install hooks,
+- unusual outbound network connections to unknown hosts/ports,
+- persistence artifacts (new startup entries, scheduled tasks, cron jobs),
+- obfuscated JavaScript or encoded command strings.
 
-- `scripts/preinstall.js`
-- `scripts/postinstall.js`
+## Detection and Mitigation
 
-## Install
+- Disable or strictly control package lifecycle scripts in CI/CD where possible.
+- Pin and verify dependency integrity (`package-lock.json`, checksums, signature workflows).
+- Enforce least privilege for build agents and developer workstations.
+- Monitor egress traffic from build systems.
+- Add alerting for anomalous process trees originating from package managers.
+- Review dependencies continuously (SCA, allowlists, provenance, and SBOM checks).
 
-```bash
-npm install devlino
-```
+## Incident Response (If Suspicious Activity Is Found)
 
-## Use as a library
+1. Isolate affected hosts/build runners.
+2. Preserve logs and forensic artifacts.
+3. Rotate potentially exposed secrets/tokens.
+4. Remove malicious packages and rebuild from trusted sources.
+5. Conduct root-cause analysis and harden controls before restoration.
 
-```js
-const devlino = require("devlino");
+## Disclaimer
 
-// network helper
-(async () => {
-  const result = await devlino.requestHost(9001, "127.0.0.1");
-  console.log(result.statusCode);
-})();
-
-// math helpers
-const sum = devlino.add(10, 5);
-console.log(`10 + 5 = ${sum}`);
-
-const difference = devlino.subtract(10, 5);
-console.log(`10 - 5 = ${difference}`);
-```
-
-## Publish to npm
-
-1. Change the package name in `package.json` to your real npm scope or another unique package name.
-2. Update the `author` field in `package.json`.
-3. Create an npm access token with publish permission.
-4. Export the token in your shell:
-
-```bash
-export NPM_TOKEN="your_npm_token_here"
-```
-
-5. Test locally:
-
-```bash
-npm test
-```
-
-6. Verify auth:
-
-```bash
-npm whoami
-```
-
-7. Publish:
-
-```bash
-npm publish
-```
-
-If `devlino` is already taken on npm, pick another unique package name before publishing.
+This repository is for defensive security research and awareness only.
+The maintainers and contributors do not authorize malicious use.
